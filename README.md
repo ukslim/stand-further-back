@@ -2,7 +2,9 @@
 
 An interactive explanation of telephoto perspective, for anyone who has ever typed "nice Photoshop" under a photo of a giant moon.
 
-![A bare tree and a small figure on a hilltop, silhouetted against an enormous moon](public/share.jpg)
+**See it live: [john.hartnup.uk/stand-further-back](https://john.hartnup.uk/stand-further-back/)**
+
+[![A bare tree and a small figure on a hilltop, silhouetted against an enormous moon](public/share.jpg)](https://john.hartnup.uk/stand-further-back/)
 
 Scroll through and a camera moves around 3D scenes built to real measurements, with live 2D diagrams alongside. You can take over the camera yourself: change the distance, change the lens, and see which one makes the difference.
 
@@ -24,7 +26,11 @@ Built with Vite, TypeScript and [three.js](https://threejs.org), with no JavaScr
 
 `dist/` is a static site with relative paths, so it works from any host or sub-folder.
 
-Before publishing, change `og:image` in `index.html` to the full public URL of `share.jpg`. Most social sites ignore relative image addresses.
+## Publishing
+
+Every push to `main` builds the site and publishes it to GitHub Pages, using [this workflow](.github/workflows/deploy.yml). Pull requests are built but not published.
+
+If you host a copy elsewhere, change the `john.hartnup.uk` addresses in `index.html` and the paths in `public/404.html`.
 
 ## How it fits together
 

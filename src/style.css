@@ -67,6 +67,7 @@ nav a[aria-current]::after { transform: none; }
 .sums { list-style: none; display: grid; gap: 0; max-width: 21em; }
 .sums li { display: flex; justify-content: space-between; padding: 0.42em 0; border-top: 1px solid color-mix(in srgb, var(--ink) 25%, transparent); }
 .sums b { font: 600 1.06em var(--tight); color: var(--accent); font-variant-numeric: tabular-nums; }
+.step p a { color: var(--accent); text-underline-offset: 0.18em; }
 .tips { padding-left: 1.25em; display: grid; gap: 0.5em; }
 .tips ::marker { color: var(--accent); font-family: var(--display); font-style: italic; }
 #verdict { min-height: 4.5em; padding-left: 0.9em; border-left: 2px solid var(--accent); font: italic 480 1.1em/1.4 var(--display); }
