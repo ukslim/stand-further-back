@@ -157,6 +157,7 @@ function enter(c: number) {
   root.style.setProperty('--bg', ch.theme.bg);
   root.style.setProperty('--ink', ch.theme.ink);
   root.style.setProperty('--accent', ch.theme.accent);
+  root.style.setProperty('--on-accent', ch.dark ? '#17121a' : '#fff');
   root.style.colorScheme = ch.dark ? 'dark' : 'light';
   document.querySelector('meta[name=theme-color]')!.setAttribute('content', ch.theme.bg);
   lab.dataset.id = ch.id;
@@ -370,6 +371,40 @@ addEventListener('keydown', (e) => {
   go(reader() + n, true);
 });
 
+/* ---------- scroll hint ---------- */
+const cue = $<HTMLButtonElement>('#cue'), cueText = cue.querySelector('span')!;
+const HINT_AFTER = 10_000, INSIST_AFTER = 20_000;
+let busyAt = performance.now();
+const busy = () => { busyAt = performance.now(); };
+addEventListener('scroll', busy, { passive: true });
+addEventListener('keydown', busy);
+document.addEventListener('visibilitychange', busy);
+// Using a control counts as being busy. Wandering or clicking elsewhere is what lost people do, so it doesn't.
+let usingControl = false;
+addEventListener('pointerdown', (e) => {
+  usingControl = !!(e.target as Element).closest('.dial, #diagram, #lock, .studio #slot, .btn, header, dialog');
+  if (usingControl) busy();
+});
+addEventListener('pointermove', () => usingControl && busy());
+for (const t of ['pointerup', 'pointercancel']) addEventListener(t, () => (usingControl = false));
+cue.addEventListener('click', () => { busy(); go(reader() + 1, true); });
+
+function hint(now: number, pos: number) {
+  if (playing || dlg.open || iris.open < 1) busy();
+  const idle = now - busyAt, more = Math.round(pos) < total - 1;
+  const loud = more && idle > INSIST_AFTER, idling = more && idle > HINT_AFTER;
+  cue.classList.toggle('on', idling || (pos < 0.3 && iris.open >= 1));
+  cue.classList.toggle('idle', idling);
+  cue.classList.toggle('loud', loud);
+  cue.classList.toggle('framed', lab.classList.contains('on'));
+  cue.classList.toggle('above', lab.classList.contains('hands-on'));
+  // keep the wording steady while it fades out
+  if (loud || cue.classList.contains('on')) {
+    const text = loud ? 'Scroll down to continue' : 'Scroll';
+    if (cueText.textContent !== text) cueText.textContent = text;
+  }
+}
+
 /* ---------- measuring marks laid over the photograph ---------- */
 const v3 = new THREE.Vector3();
 function drawMarks(w: World, r: typeof slot, p: number) {
@@ -456,7 +491,7 @@ function frame(now: number) {
   let want = starts.length - 1;
   while (starts[want] > idx) want--;
   bar.style.transform = `scaleX(${pos / (total - 1)})`;
-  $('#cue').classList.toggle('on', pos < 0.3 && iris.open >= 1);
+  hint(now, pos);
 
   // The iris shuts, the scene is changed in the dark, and it opens again.
   if (want !== chapter) closing = true;

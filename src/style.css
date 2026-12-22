@@ -76,10 +76,15 @@ nav a[aria-current]::after { transform: none; }
 .js .chapter.on .step[data-at='now'] > .btn:hover { transform: translateY(-2px); transition: transform 0.2s; }
 .js .chapter.on .step[data-at='now'] > .btn:active { transform: scale(0.97); }
 
-#cue { position: fixed; bottom: 26px; left: var(--gut); font: 500 16px/1 var(--tight); opacity: 0; transition: opacity 0.6s; pointer-events: none; }
-#cue.on { opacity: 0.9; transition-delay: 1.4s; }
-#cue::after { content: ''; display: inline-block; width: 1.5px; height: 30px; margin-left: 10px; vertical-align: middle; background: var(--accent); transform-origin: top; animation: drip 2s var(--out) infinite; }
+#cue { position: fixed; z-index: 6; bottom: 26px; left: var(--gut); display: flex; align-items: center; border: 0; border-radius: 99px; padding: 6px 0; background: none; color: var(--ink); font: 500 16px/1 var(--tight); cursor: pointer; opacity: 0; visibility: hidden; transition: opacity 0.5s, visibility 0s 0.5s, background 0.5s, color 0.5s, padding 0.6s var(--out), font-size 0.6s var(--out); }
+#cue.on { opacity: 0.95; visibility: visible; transition-delay: 1.2s, 0s, 0s, 0s, 0s, 0s; }
+#cue.idle { transition-delay: 0s; padding: 6px 16px; background: color-mix(in srgb, var(--bg) 86%, transparent); }
+#cue.framed { bottom: 212px; }
+#cue::after { content: ''; width: 1.5px; height: 30px; margin-left: 10px; background: var(--accent); transform-origin: top; animation: drip 2s var(--out) infinite; }
+#cue.loud { opacity: 1; padding: 10px 22px; font-size: 20px; font-weight: 600; background: var(--accent); color: var(--on-accent); box-shadow: 0 8px 30px rgb(0 0 0 / 0.35); animation: nudge 1.8s ease-in-out infinite; }
+#cue.loud::after { width: 2.5px; background: currentColor; }
 @keyframes drip { 0% { transform: scaleY(0); } 55% { transform: scaleY(1); } 100% { transform: scaleY(1); opacity: 0; } }
+@keyframes nudge { 0%, 55%, 100% { transform: none; } 25% { transform: translateY(9px); } }
 
 /* ---------- viewfinder, diagram, rings ---------- */
 :root { --lab: min(57vw, (var(--vh, 100vh) - 326px) * 1.5); }
@@ -159,6 +164,7 @@ nav a[aria-current]::after { transform: none; }
   #verdict { min-height: 0; font-size: 1em; }
   .studio .btn, #play { padding: 0.55em 1.2em 0.6em; }
   #cue { bottom: 18px; }
+  #cue.framed { bottom: calc(var(--ch) + 14px); }
   .js .step.long { font-size: 16px; }
   .js #fork { --s: 164px; }
   .js #fork a { padding: 8px 0 9px; font-size: 15px; }
@@ -179,6 +185,9 @@ nav a[aria-current]::after { transform: none; }
   .sums { grid-template-columns: repeat(3, auto); justify-content: space-between; max-width: none; }
   .sums li { display: grid; }
   .btn { padding: 0.5em 1.2em 0.56em; }
+  #cue.framed { left: auto; right: var(--gut); bottom: 10px; }
+  #cue.framed.above { bottom: calc(var(--ch) + 14px); }
+  #cue.loud { padding: 5px 16px; font-size: 17px; }
 }
 @media (max-width: 860px) and (max-height: 600px) {
   .step.studio > p:first-of-type { display: none; }
