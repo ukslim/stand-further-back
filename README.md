@@ -30,7 +30,7 @@ Built with Vite, TypeScript and [three.js](https://threejs.org), with no JavaScr
 
 Every push to `main` builds the site and publishes it to GitHub Pages, using [this workflow](.github/workflows/deploy.yml). Pull requests are built but not published.
 
-If you host a copy elsewhere, change the `john.hartnup.uk` addresses in `index.html` and the paths in `public/404.html`.
+If you host a copy elsewhere, change the `john.hartnup.uk` addresses in `index.html` and the paths in `public/404.html`. Change or remove the GoatCounter tag in `index.html` too, or your visitors will be counted in my stats.
 
 ## How it fits together
 
@@ -41,6 +41,7 @@ If you host a copy elsewhere, change the `john.hartnup.uk` addresses in `index.h
 | `src/main.ts` | Scroll engine, controls, the final photo |
 | `src/optics.ts` | The formulas behind every number on the page |
 | `src/diagrams.ts` | The live 2D diagrams |
+| `src/analytics.ts` | GoatCounter events: chapters reached, photo taken, finished |
 | `src/scenes/` | The 3D worlds, in metres. No image or model files: everything is generated |
 
 A chapter's `keys` in `src/chapters.ts` must match the number of `.step` elements in that chapter. The page throws an error if they don't.

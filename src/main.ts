@@ -8,6 +8,7 @@ import '@fontsource/barlow-semi-condensed/latin-600.css';
 import './style.css';
 import * as THREE from 'three';
 import { chapters, type WorldKey } from './chapters';
+import { countOnce } from './analytics';
 import { Dial } from './dial';
 import { Iris } from './iris';
 import { MOON_ANGLE, MOON_RATIO, clamp, fmtDist, fmtLens, fmtTimes, fovV, lerp, logLerp, smooth } from './optics';
@@ -179,6 +180,10 @@ function setStep(s: number) {
     el.dataset.at = i < s ? 'past' : i > s ? 'next' : 'now';
     el.inert = i !== s;
   });
+  // Title cards don't count: reaching the second step means they stayed to read the chapter.
+  const id = chapters[chapter].id;
+  if (s > 0 && id !== 'hero') countOnce(`chapter-${id}`, `reached "${id}"`);
+  if (chapter === chapters.length - 1 && s === steps[chapter].length - 1) countOnce('finished', 'reached the end');
   const full = !!chapters[chapter].keys[s].full;
   lab.classList.toggle('on', !full);
   // the last framed step of a chapter invites the visitor to take the controls
@@ -291,7 +296,7 @@ function judge(now: number) {
 /* ---------- finale: the print ---------- */
 const dlg = $<HTMLDialogElement>('#print'), photo = $<HTMLCanvasElement>('#photo'), reply = $('#reply');
 let wantPhoto = false;
-$('#shutter').addEventListener('click', () => (wantPhoto = true));
+$('#shutter').addEventListener('click', () => { wantPhoto = true; countOnce('photo', 'took a photo'); });
 $('#again').addEventListener('click', () => dlg.close());
 dlg.addEventListener('click', (e) => e.target === dlg && dlg.close());
 function develop() {

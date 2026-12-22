@@ -135,7 +135,7 @@ nav a[aria-current]::after { transform: none; }
 .thread p { max-width: 88%; padding: 10px 16px 12px; border-radius: 16px; background: #35354f; color: #f3eee6; }
 .thread .you { justify-self: end; background: #ffb66e; color: #1c1420; }
 .thread b { display: block; font: 600 14px/1.4 var(--tight); opacity: 0.8; }
-#print .row { display: flex; flex-wrap: wrap; gap: 10px; color: #f3eee6; font-size: 17px; padding: 0 3px 4px; }
+#print .row { position: relative; z-index: 1; display: flex; flex-wrap: wrap; gap: 10px; color: #f3eee6; font-size: 17px; padding: 0 3px 4px; }
 
 /* ---------- phones and narrow windows ---------- */
 @media (max-width: 860px), (max-aspect-ratio: 1/1) {
