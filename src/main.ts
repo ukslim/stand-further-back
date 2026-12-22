@@ -186,6 +186,7 @@ function setStep(s: number) {
   lab.classList.toggle('hands-on', handsOn);
   steps[chapter][s].classList.toggle('hands-on', handsOn);
   lab.inert = full;
+  $('#fork').classList.toggle('on', chapter === chapters.length - 1 && s === steps[chapter].length - 1);
   const studio = chapters[chapter].id === 'shot' && s === 1;
   lab.classList.toggle('studio', studio);
   slotEl.tabIndex = studio ? 0 : -1;

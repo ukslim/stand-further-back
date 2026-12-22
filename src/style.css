@@ -67,7 +67,6 @@ nav a[aria-current]::after { transform: none; }
 .sums { list-style: none; display: grid; gap: 0; max-width: 21em; }
 .sums li { display: flex; justify-content: space-between; padding: 0.42em 0; border-top: 1px solid color-mix(in srgb, var(--ink) 25%, transparent); }
 .sums b { font: 600 1.06em var(--tight); color: var(--accent); font-variant-numeric: tabular-nums; }
-.step p a { color: var(--accent); text-underline-offset: 0.18em; }
 .tips { padding-left: 1.25em; display: grid; gap: 0.5em; }
 .tips ::marker { color: var(--accent); font-family: var(--display); font-style: italic; }
 #verdict { min-height: 4.5em; padding-left: 0.9em; border-left: 2px solid var(--accent); font: italic 480 1.1em/1.4 var(--display); }
@@ -106,6 +105,14 @@ nav a[aria-current]::after { transform: none; }
 .dial output { font-size: 19px; font-weight: 600; font-variant-numeric: tabular-nums; }
 .dial canvas { grid-column: 1/-1; width: 100%; height: 38px; margin-top: 3px; }
 .dial.held { background-color: color-mix(in srgb, var(--accent) 16%, transparent); }
+
+/* ---------- ribbon across the last corner ---------- */
+.js #fork { --s: 210px; position: fixed; z-index: 5; right: 0; bottom: 0; width: var(--s); height: var(--s); overflow: hidden; pointer-events: none; visibility: hidden; transition: visibility 0s 0.4s; }
+.js #fork.on { visibility: visible; transition-delay: 0s; }
+.js #fork a { position: absolute; left: 50%; top: 50%; width: 150%; margin: 0 0 0 -75%; padding: 11px 0 12px; font: 600 17px/1.2 var(--tight); text-align: center; text-decoration: none; color: #17121a; background: var(--accent); box-shadow: 0 0 0 3px var(--accent), inset 0 0 0 1px rgb(23 18 26 / 0.45), 0 6px 24px rgb(0 0 0 / 0.4); pointer-events: auto; transform: translate(8px, 8px) rotate(-45deg) translateX(-110%); transition: transform 0.4s ease-in; }
+.js #fork.on a { transform: translate(8px, 8px) rotate(-45deg); transition: transform 1.1s 1s var(--out); }
+.js #fork a:hover { background: #ffd0a0; }
+#fork a:focus-visible { outline-color: #17121a; outline-offset: -6px; }
 
 /* ---------- the print ---------- */
 #print { width: min(94vw, 720px); max-height: 94dvh; padding: 0; border: 0; background: none; color: #22202a; overflow: auto; color-scheme: light; }
@@ -153,6 +160,8 @@ nav a[aria-current]::after { transform: none; }
   .studio .btn, #play { padding: 0.55em 1.2em 0.6em; }
   #cue { bottom: 18px; }
   .js .step.long { font-size: 16px; }
+  .js #fork { --s: 164px; }
+  .js #fork a { padding: 8px 0 9px; font-size: 15px; }
   body:has(.chapter.on .step.long[data-at='now']) #scrim { background: linear-gradient(var(--bg) 40%, color-mix(in srgb, var(--bg) 88%, transparent) 72%, transparent); }
 }
 /* Short phones: story steps show the diagram, hands-on steps show the rings. */
