@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Stand Further Back: why that giant moon isn't Photoshopped</title>
+    <meta name="description" content="An interactive explanation of telephoto perspective: enormous moons, looming mountains, packed beaches and the Jaws shot, all in a true-to-scale 3D world you can photograph yourself." />
+    <meta name="theme-color" content="#14152e" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Stand Further Back" />
+    <meta property="og:description" content="Why the giant moon in that photograph is real, and how to take one yourself." />
+    <meta property="og:image" content="./share.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+    <script>document.documentElement.classList.add('js')</script>
+  </head>
+  <body>
+    <canvas id="gl" aria-hidden="true"></canvas>
+    <div id="scrim" aria-hidden="true"></div>
+    <canvas id="marks" aria-hidden="true"></canvas>
+
+    <header>
+      <a class="mark" href="#hero">Stand Further Back</a>
+      <button id="menu" type="button" aria-expanded="false" aria-controls="chapters">Chapters</button>
+      <nav id="chapters" aria-label="Chapters">
+        <a href="#rule">The rule</a>
+        <a href="#moon">The moon</a>
+        <a href="#mountain">The mountain</a>
+        <a href="#beach">The beach</a>
+        <a href="#shark">The shark</a>
+        <a href="#shot">Your shot</a>
+      </nav>
+      <div id="progress" aria-hidden="true"><i></i></div>
+    </header>
+
+    <p id="nogl" hidden>Your browser couldn’t start WebGL, so the pictures are missing. The explanation still works without them.</p>
+
+    <main>
+      <section class="chapter" data-id="hero">
+        <div class="step full title">
+          <h1>Stand further back</h1>
+          <p>Why the giant moon in that photograph is real, and how to take one yourself.</p>
+        </div>
+        <div class="step full">
+          <h2>“Nobody’s moon is that big.”</h2>
+          <p>You’ve seen this picture before. Perhaps you’ve typed the word <em>Photoshop</em> underneath it. Fair enough: it looks nothing like the moon from your back garden.</p>
+          <p>So let’s go for a walk towards the tree.</p>
+        </div>
+        <div class="step full">
+          <h2>Same tree. Same&nbsp;moon.</h2>
+          <p>We walked from 1.4 kilometres away to 28 metres away, and kept the tree the same size in the frame.</p>
+          <p>The moon now looks the way you remember it. Nothing moved except the photographer.</p>
+        </div>
+        <div class="step full">
+          <h2>Nothing here is pasted in</h2>
+          <p>Every picture on this page is taken live inside a 3D world built to real measurements, with a moon that is always half a degree wide, as it is in the sky.</p>
+          <p>You’ll have the camera too. Drag the rings whenever you want to check our working.</p>
+        </div>
+      </section>
+
+      <section class="chapter" data-id="rule">
+        <div class="step full title">
+          <h2>One rule explains all&nbsp;of&nbsp;it</h2>
+          <p>Double your distance from something and it looks half the size.</p>
+        </div>
+        <div class="step">
+          <h3>Two identical phone boxes</h3>
+          <p>One is 4 metres away. Its twin stands 40 metres behind it, so it’s eleven times further off and looks eleven times smaller.</p>
+          <p>No surprises yet.</p>
+        </div>
+        <div class="step">
+          <h3>Walk back four metres</h3>
+          <p>The near box is now twice as far away, so it halves.</p>
+          <p>The far box has gone from 44 metres to 48. It barely notices.</p>
+        </div>
+        <div class="step">
+          <h3>Now keep walking</h3>
+          <p>From 80 metres the pair look much the same size. The far box didn’t grow. The near one shrank until they matched.</p>
+          <p>The trouble is that both are now tiny. The dashed line shows the part we want.</p>
+        </div>
+        <div class="step">
+          <h3>That’s what the long lens is for</h3>
+          <p>Zooming in enlarges everything by the same amount, exactly as if you’d cropped the picture. Watch the comparison figure: it doesn’t budge.</p>
+          <p><strong>Your feet decide how things compare. The lens decides how much you see.</strong></p>
+        </div>
+        <div class="step">
+          <h3>Try to break it</h3>
+          <p>Turn the lens ring as far as you like and the boxes keep their proportions. Only distance changes them.</p>
+          <p>Photographers call this look “lens compression”, which gives the lens credit for the walk.</p>
+        </div>
+      </section>
+
+      <section class="chapter" data-id="moon">
+        <div class="step full title">
+          <h2>The moon is always half&nbsp;a&nbsp;degree wide</h2>
+          <p>Hold a pea at arm’s length and you can cover it. That’s true when it’s high overhead, and it’s true when it’s huge behind a tree.</p>
+        </div>
+        <div class="step">
+          <h3>Up close, the tree wins</h3>
+          <p>From 40 metres away, a 10-metre tree fills 14 degrees of your view. The moon fills half of one.</p>
+          <p>This is the moon most of us know: a bright dot in a big sky.</p>
+        </div>
+        <div class="step">
+          <h3>Walk away from the tree</h3>
+          <p>Every step shrinks the tree. Nothing shrinks the moon, because it’s 384,400 kilometres away and your walk makes no difference to that.</p>
+          <p>At 1.1 kilometres they’re the same size.</p>
+        </div>
+        <div class="step">
+          <h3>Then zoom in</h3>
+          <p>Tree and moon grow together, locked in proportion. The lens hasn’t made the moon bigger than it should be. The walk made the tree smaller.</p>
+        </div>
+        <div class="step">
+          <h3>Multiply by 110</h3>
+          <p>Stand 110 times a thing’s height away, and the moon will look exactly as tall as it. Go twice as far and the moon is twice as tall.</p>
+          <ul class="sums">
+            <li><span>A person</span><b>190 m</b></li>
+            <li><span>This tree</span><b>1.1 km</b></li>
+            <li><span>A 50 m spire</span><b>5.5 km</b></li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="chapter" data-id="mountain">
+        <div class="step full title">
+          <h2>That mountain is seventeen kilometres away</h2>
+          <p>Portmeirion sits on the Welsh coast. In the famous photographs Snowdon, <span lang="cy">Yr Wyddfa</span>, looks ready to fall on it.</p>
+        </div>
+        <div class="step">
+          <h3>What the visitor sees</h3>
+          <p>From 600 metres across the water, the bell tower stands taller than the mountain. Snowdon is a bump behind the trees.</p>
+          <p class="aside">Our village is a stand-in built from boxes and domes. The heights and distances are the real ones.</p>
+        </div>
+        <div class="step">
+          <h3>Back off across the estuary</h3>
+          <p>Now we’re 2 kilometres out. That’s over three times further from the village, so without a longer lens it would shrink to less than a third.</p>
+          <p>Snowdon was 17.9 kilometres away. It’s now 19.3. It has hardly changed.</p>
+        </div>
+        <div class="step">
+          <h3>Frame it the same as before</h3>
+          <p>From 4 kilometres, a longer lens brings the village back to its old size, and the mountain comes along with it.</p>
+          <p>The village never changed on your screen. That’s why it feels as if somebody inflated the mountain.</p>
+        </div>
+        <div class="step">
+          <h3>Which one is the true&nbsp;view?</h3>
+          <p>Both. Drag the distance ring and the lens will follow to keep the village the same size. There’s a real place to stand for every picture in between.</p>
+        </div>
+      </section>
+
+      <section class="chapter" data-id="beach">
+        <div class="step full title">
+          <h2>“You couldn’t fit another towel&nbsp;down”</h2>
+          <p>A hot Saturday, as it might look in the Sunday papers.</p>
+        </div>
+        <div class="step">
+          <h3>Ask the family under the red parasol</h3>
+          <p>From here there’s sand in every direction. No two groups on this beach are closer than 6 metres, about the length of a large van.</p>
+          <p>The plan shows the whole beach from above. It never changes.</p>
+        </div>
+        <div class="step">
+          <h3>Same beach, same second</h3>
+          <p>We’ve walked 150 metres down to the quiet end and put on a very long lens. The red parasol is the same size as before.</p>
+          <p>Nobody moved. The empty sand has simply gone.</p>
+        </div>
+        <div class="step">
+          <h3>Where did the sand go?</h3>
+          <p>From 6 metres away, the next 6 metres of sand looks half as tall as a person. From 150 metres, it looks 4% as tall.</p>
+          <p>The people keep their height, but the space between them is squashed flat.</p>
+        </div>
+        <div class="step">
+          <h3>Both photos are honest</h3>
+          <p>They just answer different questions. Slide between them, and remember this beach next time a picture is used to prove how packed somewhere was.</p>
+        </div>
+      </section>
+
+      <section class="chapter" data-id="shark">
+        <div class="step full title">
+          <h2>The shot from <em>Jaws</em></h2>
+          <p>The police chief sees the shark. He stays put, and the world behind him comes loose.</p>
+        </div>
+        <div class="step">
+          <h3>Begin far off, zoomed in</h3>
+          <p>Our chief is 12 metres away through a long lens. The beach huts stack up tightly behind his ears, like the crowd on the last beach.</p>
+        </div>
+        <div class="step">
+          <h3>Roll in and zoom out together</h3>
+          <p>The camera rushes at him while the lens widens by just enough to hold his face at the same size. Everything behind him seems to rush away.</p>
+        </div>
+        <div class="step">
+          <h3>Run it yourself</h3>
+          <p class="extra">Film crews call it a dolly zoom. Irmin Roberts worked it out for Hitchcock’s <em>Vertigo</em>, and Spielberg borrowed it in 1975.</p>
+          <p>You’ve already seen it twice today. The village and the beach were this same move, done slowly.</p>
+          <button id="play" type="button" class="btn">Play the shot</button>
+        </div>
+      </section>
+
+      <section class="chapter" data-id="shot">
+        <div class="step full title">
+          <h2>Your turn to be&nbsp;accused</h2>
+          <p>One hill, one 10-metre tree, one full moon on the rise. Make it as big as you dare.</p>
+        </div>
+        <div class="step studio">
+          <h3>Frame your shot</h3>
+          <p>Set your distance and lens, then drag the moon into place. <span class="extra">Dragging sideways means you’ve stepped sideways. Dragging up means you’ve waited.</span></p>
+          <p id="verdict" aria-live="polite"></p>
+          <button id="shutter" type="button" class="btn">Take the photo</button>
+        </div>
+        <div class="step full long">
+          <h2>Now go and do it outdoors</h2>
+          <ol class="tips">
+            <li>Pick a night near full moon. It rises at about sunset, while there’s still light on the land.</li>
+            <li>Choose something tall on a skyline, and stand 110 times its height away, or further.</li>
+            <li>Check where the moon will rise with a planning app such as PhotoPills or The Photographer’s Ephemeris.</li>
+            <li>Bring your longest lens and a tripod. Be early: the moon climbs its own width in about two minutes.</li>
+          </ol>
+          <p>When somebody says it’s fake, send them here.</p>
+          <a class="btn ghost" href="#hero">Back to the start</a>
+        </div>
+      </section>
+    </main>
+
+    <aside id="lab" aria-label="Camera controls and diagram">
+      <div id="slot" tabindex="-1"></div>
+      <p id="readout"></p>
+      <canvas id="diagram" role="img"></canvas>
+      <div id="controls">
+        <label id="lock"><input type="checkbox" checked /><span></span></label>
+        <div id="dial-d"></div>
+        <div id="dial-f"></div>
+      </div>
+    </aside>
+
+    <p id="cue" aria-hidden="true">Scroll</p>
+    <canvas id="iris" aria-hidden="true"></canvas>
+    <div id="track" aria-hidden="true"></div>
+
+    <dialog id="print" aria-label="Your photograph">
+      <figure>
+        <canvas id="photo"></canvas>
+        <figcaption></figcaption>
+      </figure>
+      <div class="thread">
+        <p class="them"><b>Someone online</b>Nice Photoshop.</p>
+        <p class="you"><b>You</b><span id="reply"></span></p>
+      </div>
+      <div class="row">
+        <button id="save" type="button" class="btn">Save photo</button>
+        <button id="copy" type="button" class="btn ghost">Copy your reply</button>
+        <button id="again" type="button" class="btn ghost">Take another</button>
+      </div>
+    </dialog>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
