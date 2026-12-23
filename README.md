@@ -60,32 +60,37 @@ Left out: atmospheric refraction, the curve of the Earth, and the moon's small c
 
 This site was built by Claude (Opus 5.6) in Claude Code. This is the whole prompt that started it:
 
-~~~text
-The goal is to create a clear interactive browser-based explanation of perspective foreshortening.
-
-Let it be the kind of explainer that you scroll down through, but instead of just scrolling it slides in, animates, builds elements in an engaging manner.
-
-The target audience is the kind of person who has accused a photographer of photoshopping these kinds of shots:
-
- - enormous moon behind a tree or building (telephoto from a great distance)
- - village dwarfed by a mountain that is in fact miles away (again, telephoto from a great distance) - a classic is Portmeirion dwarfed by Snowdon.
- 
-We can show with 2D diagrams and simultaenous 3d (webgl) views, interactively moving the camera and changing the zoom.
-
-While we're at it, we can explain how a long lens can make a beach appear more crowded than it feels for the people there.
-
-And we can recreate the JAWS pull zoom.
-
-Close by letting the user frame their own shot of a hilltop tree silhouetted by a giant moon.
-
-Make the whole thing look beatiful. Pull in classy fonts.
-
-Use vite. typescript, no JS framework, CSS framework and themes if you see fit.
-
-You can use claude-in-chrome  to test and evaluate.
-
-/goal Beautiful site ready to publish.
-~~~
+> The goal is to create a clear interactive browser-based explanation of perspective
+> foreshortening.
+>
+> Let it be the kind of explainer that you scroll down through, but instead of just
+> scrolling it slides in, animates, builds elements in an engaging manner.
+>
+> The target audience is the kind of person who has accused a photographer of
+> photoshopping these kinds of shots:
+>
+> - enormous moon behind a tree or building (telephoto from a great distance)
+> - village dwarfed by a mountain that is in fact miles away (again, telephoto from a
+>   great distance) - a classic is Portmeirion dwarfed by Snowdon.
+>
+> We can show with 2D diagrams and simultaenous 3d (webgl) views, interactively moving the
+> camera and changing the zoom.
+>
+> While we're at it, we can explain how a long lens can make a beach appear more crowded
+> than it feels for the people there.
+>
+> And we can recreate the JAWS pull zoom.
+>
+> Close by letting the user frame their own shot of a hilltop tree silhouetted by a giant
+> moon.
+>
+> Make the whole thing look beatiful. Pull in classy fonts.
+>
+> Use vite. typescript, no JS framework, CSS framework and themes if you see fit.
+>
+> You can use claude-in-chrome  to test and evaluate.
+>
+> /goal Beautiful site ready to publish.
 
 ## Licence
 
